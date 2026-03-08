@@ -1,0 +1,71 @@
+# Implementation Tasks - CadQuery CAD Extension
+
+## Phase 1: MVP (Current) - 90% Complete ✅
+
+- [x] Initialize VS Code Extension Project
+- [x] Create `.github/skills/` directory structure
+- [x] Implement SKILL.md files (CAD generation, export, versioning)
+- [x] Build Python executor and file I/O
+- [x] Build WebView with Three.js (inspection only: rotate camera, zoom, measure)
+- [x] Implement export pipeline (STEP/STL/GLTF)
+- [x] Copilot Chat integration with system prompt
+- [x] `/new` command - create assembly project structure
+- [x] Auto-save generated code to assembly structure (parts/ folder)
+- [x] Confidence system refactoring (action-oriented, not hard-stop)
+- [x] Single unified AI call (planner + coder merged)
+- [x] Enhanced error messages with WRONG/CORRECT examples
+- [x] Toggle selection in 3D viewer (click same mesh to deselect)
+- [x] Selection label positioned at bottom-right of viewer
+- [ ] Git integration - auto-commit on "save version" commands
+- [ ] Multi-selection and batch operations
+
+## Phase 2: Image Intelligence (Future)
+
+- [ ] Transform Gizmo for direct 3D manipulation
+- [ ] Prompt-Driven Sync (GUI → NL → code)
+- [ ] Image upload (sketch/technical drawing)
+- [ ] Copilot Vision → geometry extraction
+
+## Phase 3: Modular Assemblies - IN PROGRESS
+
+### Phase 3A: Core Assembly Support — ✅ COMPLETE
+- [x] Folder structure templates (config.py, part_template.py, etc.)
+- [x] `/new-project assembly` command
+- [x] `/new-part <name>` command
+- [x] `/new-assembly <name>` command
+- [x] `/scaffold` command (create multi-assembly project tree)
+- [x] Tree view sidebar (VS Code TreeDataProvider)
+- [x] Open any file standalone (already works)
+- [x] Execute assemblies (same pipeline)
+- [x] Assembly Constraints SKILL.md
+- [x] Assembly-first code generation (all code → parts/ folder, no design.py)
+- [x] Scaffold proposal via `<scaffold>` XML tag in AI response
+- [x] Sub-assembly folder creation with __init__.py
+
+### Phase 3B: Navigation & Refresh (Week 1-2) — 85% Confidence
+- [ ] Click-to-navigate (raycaster → part name → open file)
+- [ ] Python AST import parsing
+- [ ] Dependency graph building
+- [ ] File watcher + auto-refresh
+- [ ] Part name → file path mapping
+
+### Phase 3C: Constraint Visualization (Week 2) — 75% Confidence
+- [ ] Parse `assy.constrain()` calls from code
+- [ ] Extract face positions from model
+- [ ] Draw connection lines (Three.js LineSegments)
+- [ ] Constraint status icons (sprites)
+- [ ] Color coding (green/red for solved/failed)
+
+### Phase 3D: Chat Integration (Week 2-3) — 80% Confidence
+- [ ] "Add part to assembly" command parsing
+- [ ] "Connect X?face to Y?face" command parsing
+- [ ] Code insertion for constraints
+- [ ] Validate constraint syntax
+
+## Research Findings (Verified ✅)
+
+- CadQuery GLTF preserves part names in node hierarchy
+- Three.js `scene.getObjectByName()` works for navigation
+- Raycaster `intersects[0].object.name` identifies clicked part
+- Python `ast` module handles all import forms reliably
+- Constraint visualization: icons + lines (FreeCAD pattern)

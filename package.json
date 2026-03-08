@@ -1,0 +1,141 @@
+{
+  "name": "cadquery-cad",
+  "displayName": "CadQuery CAD",
+  "description": "Design 3D models using natural language with CadQuery and Copilot",
+  "version": "0.0.1",
+  "publisher": "shdaifat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shdaifat/cadquery-cad-vscode"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Chat",
+    "Programming Languages"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "cadquery-cad.cad",
+        "name": "cad",
+        "fullName": "CAD Designer",
+        "description": "Design 3D models using natural language",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "new",
+            "description": "Create a new single-file 3D project"
+          },
+          {
+            "name": "new-project",
+            "description": "Create a modular assembly project"
+          },
+          {
+            "name": "new-part",
+            "description": "Create a new part file"
+          },
+          {
+            "name": "new-assembly",
+            "description": "Create a new assembly file"
+          },
+          {
+            "name": "scaffold",
+            "description": "Create project with multiple sub-assemblies: /scaffold project_name sub1 sub2 sub3"
+          },
+          {
+            "name": "export",
+            "description": "Export design to STEP/STL/GLTF"
+          },
+          {
+            "name": "preview",
+            "description": "Open 3D preview panel"
+          }
+        ]
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "cadqueryAssemblyTree",
+          "name": "CAD Assembly",
+          "when": "cadquery:isAssemblyProject",
+          "icon": "$(symbol-misc)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "cadquery-cad.openPreview",
+        "title": "Open 3D Preview",
+        "category": "CAD"
+      },
+      {
+        "command": "cadquery-cad.refreshTree",
+        "title": "Refresh Assembly Tree",
+        "category": "CAD",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "cadquery-cad.previewPart",
+        "title": "Preview This Part",
+        "category": "CAD",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "cadquery-cad.newPart",
+        "title": "New Part",
+        "category": "CAD",
+        "icon": "$(add)"
+      },
+      {
+        "command": "cadquery-cad.newAssembly",
+        "title": "New Assembly",
+        "category": "CAD",
+        "icon": "$(add)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "cadquery-cad.refreshTree",
+          "when": "view == cadqueryAssemblyTree",
+          "group": "navigation"
+        },
+        {
+          "command": "cadquery-cad.newPart",
+          "when": "view == cadqueryAssemblyTree",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "cadquery-cad.previewPart",
+          "when": "view == cadqueryAssemblyTree && viewItem == part",
+          "group": "inline"
+        },
+        {
+          "command": "cadquery-cad.previewPart",
+          "when": "view == cadqueryAssemblyTree && viewItem == assembly",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {}
+}

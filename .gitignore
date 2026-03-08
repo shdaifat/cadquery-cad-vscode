@@ -1,0 +1,31 @@
+out/
+node_modules/
+.vscode-test/
+*.vsix
+.DS_Store
+*.log
+nul
+
+# Binary/generated CAD files
+*.step
+*.stl
+*.glb
+*.gltf
+
+# Test workspace (local test data)
+test-workspace/
+
+# Internal session/planning notes
+ARCHIVE/
+SESSION_SUMMARY.md
+NEXT_SESSION_CONTEXT.md
+AGENT_SKILLS_ARCHITECTURE_UPDATE.md
+CLEANUP_VERIFICATION_REPORT.md
+COPILOT_DECISION_FINAL.md
+COST_ANALYSIS_FINAL.md
+DOCUMENTATION_MIGRATION_COMPLETE.md
+OPTION_A_COMPLETE.md
+PLAN_REVISION_COMPLETE.md
+REASONING_UPGRADE_SUMMARY.md
+TOOL_IMPLEMENTATION_PLAN.md
+UPDATE_SUMMARY.md
